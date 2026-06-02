@@ -1,0 +1,35 @@
+<div class="card" *ngIf="getAllTodos.length > 0; else Notodo">
+    <div class="card-body">
+
+        <ul class="list-group">
+
+            <li class="list-group-item d-flex justify-content-between align-items-center"
+                *ngFor="let todo of getAllTodos; trackBy: trackBtFun">
+
+                <strong>{{ todo.todoItem }}</strong>
+                <p >
+                        category : {{ todo.category }}
+                    </p>
+
+                <div class="d-flex">
+                    <button mat-mini-fab color="primary" class="mr-2" (click)="onEditTodo(todo)">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+
+                    <button mat-mini-fab color="warn" (click)="onRemoveTodo(todo.id)">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </div>
+
+            </li>
+
+        </ul>
+
+    </div>
+</div>
+
+<ng-template #Notodo>
+    <p class="alert alert-danger">
+        No Todos...!!!
+    </p>
+</ng-template>
